@@ -23,7 +23,11 @@ for (const path of ['/library/', '/packs/', '/models/', '/optimize/']) {
   if (!paths.has(path)) throw new Error(`Missing public sitemap route: ${path}`);
 }
 await Promise.all(catalog.map(async path => {
-  const output = join(dir, path.slice(1), 'index.html');
+  const segments = path.split('/').filter(Boolean).map(decodeURIComponent);
+  if (segments.some(segment => segment === '.' || segment === '..' || /[\/\\]/.test(segment))) {
+    throw new Error('Unsafe generated catalogue path');
+  }
+  const output = join(dir, ...segments, 'index.html');
   if (!(await stat(output)).isFile()) throw new Error(`Missing generated page: ${path}`);
 }));
 console.log(`Verified ${catalog.length} generated prompt pages across ${categories.size} categories.`);
