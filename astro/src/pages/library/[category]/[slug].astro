@@ -70,8 +70,8 @@ const ld = {
   text: prompt.is_pro ? undefined : prompt.prompt,
   inLanguage: "en",
   about: { "@type": "Thing", name: category.name },
-  isPartOf: { "@type": "Collection", name: "PromptAndGo AI Prompt Library", url: "https://www.promptandgo.ai/library" },
-  url: `https://www.promptandgo.ai/library/${category.slug}/${prompt.slug}`,
+  isPartOf: { "@type": "Collection", name: "PromptAndGo AI Prompt Library", url: "https://www.promptandgo.ai/library/" },
+  url: `https://www.promptandgo.ai/library/${category.slug}/${prompt.slug}/`,
   ...(prompt.is_pro ? { offers: { "@type": "Offer", price: "1.99", priceCurrency: "USD", availability: "https://schema.org/InStock" } } : {}),
 };
 ---
@@ -84,9 +84,9 @@ const ld = {
 
   <section class="container max-w-3xl pt-10 md:pt-14 pb-6">
     <nav class="text-sm text-foreground/60 mb-6 flex items-center gap-2 flex-wrap" aria-label="Breadcrumb">
-      <a href="/library" class="hover:text-foreground">Library</a>
+      <a href="/library/" class="hover:text-foreground">Library</a>
       <span class="text-foreground/40">/</span>
-      <a href={`/library/${category.slug}`} class="hover:text-foreground">{category.name}</a>
+      <a href={`/library/${category.slug}/`} class="hover:text-foreground">{category.name}</a>
       {subcategory && <><span class="text-foreground/40">/</span><span class="text-foreground/85">{subcategory.name}</span></>}
     </nav>
     <div class="flex flex-wrap items-center gap-2 mb-4">
@@ -118,9 +118,9 @@ const ld = {
     />
 
     <div class="mt-6 flex flex-wrap gap-3">
-      <a href={`/optimize?prompt=${encodeURIComponent(prompt.is_pro ? "" : (prompt.prompt || ""))}&title=${encodeURIComponent(prompt.title || "")}&category=${encodeURIComponent(category.name || "")}`}
+      <a href={`/optimize/?prompt=${encodeURIComponent(prompt.is_pro ? "" : (prompt.prompt || ""))}&title=${encodeURIComponent(prompt.title || "")}&category=${encodeURIComponent(category.name || "")}`}
          class="inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-5 h-11 font-semibold hover:bg-primary/90 transition-colors">⚡ Optimise this for any AI →</a>
-      <a href={`/library/${category.slug}`} class="inline-flex items-center justify-center rounded-xl border-2 border-border bg-background hover:bg-secondary px-5 h-11 font-semibold transition-colors">More {category.name} prompts</a>
+      <a href={`/library/${category.slug}/`} class="inline-flex items-center justify-center rounded-xl border-2 border-border bg-background hover:bg-secondary px-5 h-11 font-semibold transition-colors">More {category.name} prompts</a>
     </div>
   </article>
 
@@ -132,7 +132,7 @@ const ld = {
           const c = catById[r.category_id];
           const s = subById[r.subcategory_id];
           if (!c) return null;
-          return <PromptCard prompt={r} href={`/library/${c.slug}/${r.slug}`} subcategory={s?.name} />;
+          return <PromptCard prompt={r} href={`/library/${c.slug}/${r.slug}/`} subcategory={s?.name} />;
         })}
       </div>
     </section>

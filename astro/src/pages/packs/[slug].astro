@@ -35,7 +35,7 @@ const free = prompts.filter((p: any) => !p.is_pro);
 >
   <section class="container max-w-5xl pt-12 md:pt-16 pb-8">
     <nav class="text-sm text-foreground/60 mb-6 flex items-center gap-2 flex-wrap" aria-label="Breadcrumb">
-      <a href="/packs" class="hover:text-foreground">Power Packs</a>
+      <a href="/packs/" class="hover:text-foreground">Power Packs</a>
       <span class="text-foreground/40">/</span>
       <span class="text-foreground">{pack.name}</span>
     </nav>
@@ -72,7 +72,7 @@ const free = prompts.filter((p: any) => !p.is_pro);
       {promptsSorted.map((p: any, i: number) => {
         const cat = catById[p.category_id];
         return (
-          <a href={`/library/${cat?.slug || 'uncategorised'}/${p.slug}`} class="flex items-start gap-4 p-5 md:p-6 hover:bg-secondary/40 transition-colors group">
+          <a href={`/library/${cat?.slug || 'uncategorised'}/${p.slug}/`} class="flex items-start gap-4 p-5 md:p-6 hover:bg-secondary/40 transition-colors group">
             <span class="shrink-0 w-8 h-8 rounded-lg bg-secondary text-foreground/70 grid place-items-center text-sm font-bold">{i + 1}</span>
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center gap-2 text-xs text-foreground/55 mb-1">
