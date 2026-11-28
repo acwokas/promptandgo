@@ -147,13 +147,13 @@ const platforms = [
           <h2 class="text-3xl md:text-5xl font-bold tracking-tight">{total.toLocaleString()} prompts. {cats.length} categories.</h2>
           <p class="mt-3 text-lg text-foreground/75">Pick a category to start.</p>
         </div>
-        <a href="/library" class="hidden sm:inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-primary hover:underline">
+        <a href="/library/" class="hidden sm:inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-primary hover:underline">
           See all →
         </a>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
         {cats.slice(0, 9).map(c => (
-          <a href={`/library/${c.slug}`} class="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 hover:border-primary/40 transition-colors">
+          <a href={`/library/${c.slug}/`} class="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 hover:border-primary/40 transition-colors">
             <div>
               <div class="text-base md:text-lg font-semibold text-foreground">{c.name}</div>
               <div class="mt-0.5 text-sm text-foreground/60">{c.count} prompts</div>
@@ -196,8 +196,8 @@ const platforms = [
       <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Ship better AI work, faster.</h2>
       <p class="mt-4 text-lg text-foreground/75 max-w-2xl mx-auto">Free to browse. Free to optimise. Sign up only when you want to save your favourites.</p>
       <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-        <a href="/optimize" class="inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-7 h-12 font-semibold hover:bg-primary/90 transition-colors">Try the optimiser for free</a>
-        <a href="/library" class="inline-flex items-center justify-center rounded-xl border-2 border-border bg-background hover:bg-card px-7 h-12 font-semibold transition-colors">Browse the library →</a>
+        <a href="/optimize/" class="inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-7 h-12 font-semibold hover:bg-primary/90 transition-colors">Try the optimiser for free</a>
+        <a href="/library/" class="inline-flex items-center justify-center rounded-xl border-2 border-border bg-background hover:bg-card px-7 h-12 font-semibold transition-colors">Browse the library →</a>
       </div>
     </div>
   </section>

@@ -52,7 +52,7 @@ if (grouped["_none"]?.length) orderedGroups.push({ sub: { name: "Other", slug: "
 >
   <section class="container max-w-6xl pt-12 md:pt-16 pb-6">
     <nav class="text-sm text-foreground/60 mb-6 flex items-center gap-2 flex-wrap" aria-label="Breadcrumb">
-      <a href="/library" class="hover:text-foreground">Library</a>
+      <a href="/library/" class="hover:text-foreground">Library</a>
       <span class="text-foreground/40">/</span>
       <span class="text-foreground">{cat.name}</span>
     </nav>
@@ -85,7 +85,7 @@ if (grouped["_none"]?.length) orderedGroups.push({ sub: { name: "Other", slug: "
         <p class="text-sm text-foreground/60 mb-6">{g.prompts.length} prompts</p>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {g.prompts.map((p: any) => (
-            <PromptCard prompt={p} href={`/library/${cat.slug}/${p.slug}`} subcategory={g.sub.name} />
+            <PromptCard prompt={p} href={`/library/${cat.slug}/${p.slug}/`} subcategory={g.sub.name} />
           ))}
         </div>
       </div>
@@ -99,7 +99,7 @@ if (grouped["_none"]?.length) orderedGroups.push({ sub: { name: "Other", slug: "
           <h2 class="text-xl md:text-2xl font-bold tracking-tight">Tweak any prompt for your platform.</h2>
           <p class="mt-2 text-foreground/75">Optimiser rewrites for ChatGPT, Claude, Gemini, MidJourney — and your target language.</p>
         </div>
-        <a href="/optimize" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground px-6 h-11 font-semibold hover:bg-primary/90 transition-colors">Try the optimiser →</a>
+        <a href="/optimize/" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground px-6 h-11 font-semibold hover:bg-primary/90 transition-colors">Try the optimiser →</a>
       </div>
     </div>
   </section>

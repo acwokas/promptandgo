@@ -94,7 +94,7 @@ export default function LibrarySearch({ prompts, categories, subcategories }: Pr
               const s = p.subcategory_id ? subById[p.subcategory_id] : null;
               const blurb = p.excerpt || p.what_for || "";
               return (
-                <a key={p.id} href={`/library/${c?.slug}/${p.slug}`}
+                <a key={p.id} href={`/library/${c?.slug}/${p.slug}/`}
                    className="group rounded-xl border border-border bg-card p-5 md:p-6 flex flex-col h-full hover:border-primary/40 transition-colors">
                   <div className="flex flex-wrap items-center gap-1.5 text-xs mb-3">
                     {c && <span className="rounded-md bg-primary/10 text-primary px-2 py-0.5 font-medium">{c.name}</span>}

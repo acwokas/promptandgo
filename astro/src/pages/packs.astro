@@ -64,7 +64,7 @@ const data = await (async () => {
     )}
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
       {data.map((p: any) => (
-        <a href={`/packs/${p.slug}`} class="group rounded-2xl border border-border bg-card p-6 flex flex-col hover:border-primary/40 transition-colors">
+        <a href={`/packs/${p.slug}/`} class="group rounded-2xl border border-border bg-card p-6 flex flex-col hover:border-primary/40 transition-colors">
           <div class="flex items-start justify-between gap-3 mb-4">
             <span class="rounded-md bg-primary/10 text-primary px-2 py-0.5 text-xs font-medium">{p.total ?? 0} prompts</span>
             <span class="text-base font-extrabold">${(p.price_cents / 100).toFixed(2)}</span>

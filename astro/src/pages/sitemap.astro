@@ -13,9 +13,9 @@ const data = await (async () => {
 const sections = [
   { title: "Main", links: [
     { href: "/", label: "Home" },
-    { href: "/library", label: "Prompt Library" },
-    { href: "/optimize", label: "Optimiser" },
-    { href: "/packs", label: "Power Packs" },
+    { href: "/library/", label: "Prompt Library" },
+    { href: "/optimize/", label: "Optimiser" },
+    { href: "/packs/", label: "Power Packs" },
     { href: "/pricing", label: "Pricing" },
   ]},
   { title: "Markets", links: [
@@ -72,7 +72,7 @@ const sections = [
       <div class="md:col-span-2 lg:col-span-3">
         <h2 class="text-base font-semibold mb-3">Library categories</h2>
         <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1.5 text-foreground/75">
-          {data.cats.map((c: any) => <li><a href={`/library/${c.slug}`} class="hover:text-primary">{c.name}</a></li>)}
+          {data.cats.map((c: any) => <li><a href={`/library/${c.slug}/`} class="hover:text-primary">{c.name}</a></li>)}
         </ul>
       </div>
     )}

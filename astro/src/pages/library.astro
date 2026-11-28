@@ -50,7 +50,7 @@ const subById = Object.fromEntries(data.subs.map((s: any) => [s.id, s]));
     <h2 class="text-sm font-semibold uppercase tracking-wider text-foreground/60 mb-4">Categories</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
       {data.cats.map((c: any) => (
-        <a href={`/library/${c.slug}`} class="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 hover:border-primary/40 transition-colors">
+        <a href={`/library/${c.slug}/`} class="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 hover:border-primary/40 transition-colors">
           <div>
             <div class="text-base md:text-lg font-semibold text-foreground">{c.name}</div>
             <div class="mt-0.5 text-sm text-foreground/60">{c.count} prompts</div>
@@ -79,7 +79,7 @@ const subById = Object.fromEntries(data.subs.map((s: any) => [s.id, s]));
           const sub = subById[p.subcategory_id];
           if (!cat) return null;
           return (
-            <PromptCard prompt={p} href={`/library/${cat.slug}/${p.slug}`} category={cat.name} subcategory={sub?.name} />
+            <PromptCard prompt={p} href={`/library/${cat.slug}/${p.slug}/`} category={cat.name} subcategory={sub?.name} />
           );
         })}
       </div>
@@ -94,7 +94,7 @@ const subById = Object.fromEntries(data.subs.map((s: any) => [s.id, s]));
           <h2 class="text-xl md:text-2xl font-bold tracking-tight">Need it your way?</h2>
           <p class="mt-2 text-foreground/75">Use the optimiser to tailor any prompt for your platform and language.</p>
         </div>
-        <a href="/optimize" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground px-6 h-11 font-semibold hover:bg-primary/90 transition-colors">
+        <a href="/optimize/" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground px-6 h-11 font-semibold hover:bg-primary/90 transition-colors">
           Optimise a prompt — free
         </a>
       </div>

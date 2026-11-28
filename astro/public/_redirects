@@ -23,7 +23,7 @@
 /lovable-uploads/*                       /uploads/:splat                          301
 
 # === Aliases that should resolve to canonical paths ===
-/scout                                   /optimize                                301
+/scout                                   /optimize/                                301
 /asia                                    /                                        301
 /sg                                      /singapore-startups                      301
 /jp                                      /ja                                      301

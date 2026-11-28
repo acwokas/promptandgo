@@ -67,7 +67,7 @@ export default function PurchasesList() {
     return (
       <div className="rounded-2xl border border-border bg-card p-8 text-center">
         <p className="text-muted-foreground">You haven't purchased any prompts or packs yet.</p>
-        <a href="/packs" className="mt-4 inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-6 h-11 font-semibold">Browse Power Packs</a>
+        <a href="/packs/" className="mt-4 inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-6 h-11 font-semibold">Browse Power Packs</a>
       </div>
     );
   }

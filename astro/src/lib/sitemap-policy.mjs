@@ -1,10 +1,19 @@
-// These templates declare slash-free canonicals explicitly. Keep the sitemap
-// aligned with those existing URLs without changing other pages' canonicals.
-export function canonicalSitemapEntry(entry) {
-  const url = new URL(entry.url);
-  if (/^\/(?:library\/[^/]|packs\/[^/]|(?:models|optimize)\/?$)/.test(url.pathname)) {
-    url.pathname = url.pathname.replace(/\/$/, '');
-    return { ...entry, url: url.href };
+// Cloudflare Pages serves these page families at a terminal trailing-slash URL.
+const terminalSlashRoute = /^\/(?:library(?:\/[^/]+){0,2}|packs(?:\/[^/]+)?|models|optimize)\/?$/;
+
+export function canonicalPageUrl(page) {
+  const url = new URL(page);
+  if (
+    url.origin === 'https://www.promptandgo.ai' &&
+    terminalSlashRoute.test(url.pathname) &&
+    !url.pathname.endsWith('/')
+  ) {
+    url.pathname += '/';
+    return url.href;
   }
-  return entry;
+  return page;
+}
+
+export function canonicalSitemapEntry(entry) {
+  return { ...entry, url: canonicalPageUrl(entry.url) };
 }
