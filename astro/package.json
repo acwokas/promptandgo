@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-public-catalog.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test:analytics": "node --test tests/analytics-consent.test.mjs",
